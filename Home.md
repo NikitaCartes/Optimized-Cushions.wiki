@@ -1,5 +1,9 @@
 # Optimized Cushions
 
+<!-- site-link -->
+This wiki is also on the [wiki site](https://nikitacartes.github.io/NikitaCartesWiki/Optimized-Cushions/) with a Russian translation.
+<!-- /site-link -->
+
 Makes cushions cheaper to render on the client and cheaper to tick and track on the server. In vanilla Minecraft 26.3, a cushion is an entity.
 
 The mod works on the client only, on the server only, or on both. Each side applies its own optimizations. Gameplay does not change: sitting, breaking, sounds, particles, drops and saves stay vanilla.
