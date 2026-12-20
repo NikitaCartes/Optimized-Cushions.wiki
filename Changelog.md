@@ -1,68 +1,72 @@
-# Optimized Cushions changelog
+---
+source: ae72d1f5b3cdc999bd3b58b5b7ad95a40d444769
+---
+
+# Список изменений
 
 [Optimized Cushions](Home)
 
 ## [1.3.3] - 2026-12-11
 
-### Added
+### Добавлено
 
-- Minecraft 26.4 support.
+- Поддержка Minecraft 26.4.
 
 ## [1.3.2] - 2026-11-28
 
-### Fixed
+### Исправлено
 
-- A white cushion in the first frame after placement.
+- Белая подушка в первом кадре после установки.
 
 ## [1.3.1] - 2026-11-24
 
-### Changed
+### Изменено
 
-- Baked cushions use mipmaps on Minecraft versions before 1.21.11.
+- Встроенные подушки используют мипмапы в версиях Minecraft до 1.21.11.
 
-### Fixed
+### Исправлено
 
-- Cushions flickered with Sodium.
-- Cushions flickered on Minecraft 1.20.1.
-- A cushion disappeared when all other blocks of its chunk section were removed.
+- Подушки мерцали с Sodium.
+- Подушки мерцали на Minecraft 1.20.1.
+- Подушка исчезала, когда удалялись все остальные блоки её секции чанка.
 
 ## [1.3.0] - 2026-11-16
 
-### Added
+### Добавлено
 
-- Support for the cushions of Vanilla Backport.
+- Поддержка подушек из Vanilla Backport.
 
-### Fixed
+### Исправлено
 
-- Compatibility with Very Many Players.
+- Совместимость с Very Many Players.
 
 ## [1.2.0] - 2026-10-11
 
-### Fixed
+### Исправлено
 
-- A crash when Litematica loaded a schematic with cushions.
+- Падение, когда Litematica загружала схему с подушками.
 
 ## [1.1.0] - 2026-10-10
 
-### Changed
+### Изменено
 
-- The server sends cushions to players up to 32 chunks away, limited by the view distance. Vanilla uses 10 chunks.
+- Сервер отправляет подушки игрокам на расстоянии до 32 чанков, ограниченном дальностью прорисовки. Ванильная игра использует 10 чанков.
 
 ## [1.0.0] - 2026-09-19
 
-### Added
+### Добавлено
 
-- Minecraft 26.3 support.
-- NeoForge support.
-- Sodium support.
-- Builds for Fabric 1.20.1, 1.21.1, 1.21.11, 26.1.2 and 26.2, and NeoForge 1.21.1, 1.21.11, 26.1.2 and 26.2, with Cushion-Backport.
+- Поддержка Minecraft 26.3.
+- Поддержка NeoForge.
+- Поддержка Sodium.
+- Сборки для Fabric 1.20.1, 1.21.1, 1.21.11, 26.1.2 и 26.2, а также для NeoForge 1.21.1, 1.21.11, 26.1.2 и 26.2 с Cushion-Backport.
 
-### Changed
+### Изменено
 
-- The client part turns off when Optimised Block Entities is installed.
+- Клиентская часть отключается, если установлен Optimised Block Entities.
 
 ## [0.1.0] - 2026-07-10
 
-### Added
+### Добавлено
 
-- First release for Fabric 26.3-snapshot-3.
+- Первый выпуск для Fabric 26.3-snapshot-3.

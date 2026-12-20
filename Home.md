@@ -1,64 +1,64 @@
+---
+source: 6fa55a186591f27d734ddd959ed5af240f39c61d
+---
+
 # Optimized Cushions
 
-<!-- site-link -->
-This wiki is also on the [wiki site](https://nikitacartes.github.io/NikitaCartesWiki/Optimized-Cushions/) with a Russian translation.
-<!-- /site-link -->
+Делает подушки дешевле в рендере на клиенте и дешевле в тике и отслеживании на сервере. В ванильном Minecraft 26.3 подушка — это сущность.
 
-Makes cushions cheaper to render on the client and cheaper to tick and track on the server. In vanilla Minecraft 26.3, a cushion is an entity.
+Мод работает только на клиенте, только на сервере или на обеих сторонах. Каждая сторона применяет свои оптимизации. Геймплей не меняется: сидение, ломание, звуки, частицы, дроп и сохранения остаются ванильными.
 
-The mod works on the client only, on the server only, or on both. Each side applies its own optimizations. Gameplay does not change: sitting, breaking, sounds, particles, drops and saves stay vanilla.
+В версиях Minecraft до 26.3 мод оптимизирует подушки из [Cushion-Backport](https://modrinth.com/mod/cushions-backport) и [Vanilla Backport](https://modrinth.com/mod/vanillabackport).
 
-On Minecraft versions before 26.3, the mod optimizes the cushions of [Cushion-Backport](https://modrinth.com/mod/cushions-backport) and [Vanilla Backport](https://modrinth.com/mod/vanillabackport).
+![Подушки](https://raw.githubusercontent.com/NikitaCartes/Optimized-Cushions/master/images/example.png)
 
-![Cushions](https://raw.githubusercontent.com/NikitaCartes/Optimized-Cushions/master/images/example.png)
+## Клиент
 
-## Client
+Клиент встраивает каждую подушку в сетку чанка, поэтому подушка рендерится как часть ландшафта:
 
-The client bakes each cushion into the chunk mesh, so that the cushion renders as part of the terrain:
+- С Sodium подушки попадают в сетки чанков Sodium
+- Светящаяся, горящая или невидимая подушка рендерится как ванильная сущность
+- Бирка именованной подушки и хитбокс при F3 + B рендерятся ванильным способом
+- Текстуры подушек из ресурспаков применяются к встроенным подушкам.
 
-- With Sodium, the cushions go into the Sodium chunk meshes
-- A cushion that is glowing, on fire or invisible renders as a vanilla entity
-- The name tag of a named cushion and the F3 + B hitbox render the vanilla way
-- Cushion textures from resource packs apply to baked cushions.
+## Сервер
 
-## Server
+Сервер переносит подушки без пассажиров из трекера сущностей и списка тиков сущностей:
 
-The server moves cushions without passengers out of the entity tracker and the entity tick list:
+- Один цикл тикает все подушки без пассажиров
+- Когда игрок садится на подушку или `/ride` помещает сущность на подушку, подушка возвращается к ванильному коду
+- Сервер отправляет подушки игрокам на расстоянии до 32 чанков, ограниченном дальностью прорисовки. Ванильная игра использует 10 чанков.
 
-- One loop ticks all cushions without passengers
-- When a player sits on a cushion, or `/ride` puts an entity on the cushion, the cushion goes back to the vanilla code
-- The server sends cushions to players up to 32 chunks away, limited by the view distance. Vanilla uses 10 chunks.
+## Совместимость
 
-## Compatibility
+- Мод не меняет сетевой протокол и формат сохранений. Клиентская часть работает на ванильных серверах, серверная часть — с ванильными клиентами
+- На Minecraft 26.3 и 26.4 клиентская часть отключается, если установлен Optimised Block Entities. Серверная часть продолжает работать
+- На Fabric 1.20.1 клиентская часть отключается, если установлен Sodium.
 
-- The mod does not change the network protocol or the save format. The client part works on vanilla servers, and the server part works with vanilla clients
-- On Minecraft 26.3 and 26.4, the client part turns off when Optimised Block Entities is installed. The server part still works
-- On Fabric 1.20.1, the client part turns off when Sodium is installed.
+## Компромиссы
 
-## Trade-offs
+- Изменение подушки (поставить, сломать, покрасить, телепортировать) видно, когда секция чанка строится заново, а не сразу
+- Встроенные подушки вдали используют мипмапы, как текстуры блоков
+- Для движущегося игрока сервер проверяет, какие подушки отправить, раз за блок движения или раз в секунду. Подушка на краю дальности отслеживания может появиться на блок позже, чем в ванильной игре.
 
-- A change to a cushion (place, break, dye, teleport) shows when the chunk section is built again, not at once
-- Baked cushion textures use mipmaps at a distance, like block textures
-- For a moving player, the server checks which cushions to send once per block of movement or once per second. A cushion at the edge of the tracking range can appear one block later than in vanilla.
+## Настройки
 
-## Settings
+Нет.
 
-None.
-
-## Supported versions
+## Поддерживаемые версии
 
 - Fabric: 1.20.1, 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3, 26.4
 - NeoForge: 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3, 26.4
-- Versions before 26.3 require Cushion-Backport or Vanilla Backport
-- Fabric requires [Fabric API](https://modrinth.com/mod/fabric-api).
+- Для версий до 26.3 нужны Cushion-Backport или Vanilla Backport
+- Fabric требует [Fabric API](https://modrinth.com/mod/fabric-api).
 
-## Links
+## Ссылки
 
 - [GitHub](https://github.com/NikitaCartes/Optimized-Cushions)
 - [Modrinth](https://modrinth.com/mod/optimized-cushions)
 - [CurseForge](https://www.curseforge.com/minecraft/mc-mods/optimized-cushions)
 - [Discord](https://discord.gg/UY4nhvUzaK)
 
-## Changelog
+## Список изменений
 
-The changelog is on a separate page: [Changelog](Changelog).
+Список изменений находится на отдельной странице: [Список изменений](Changelog).
