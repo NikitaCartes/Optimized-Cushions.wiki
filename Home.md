@@ -37,9 +37,9 @@ The server moves cushions without passengers out of the entity tracker and the e
 
 ## Trade-offs
 
-- A change to a cushion (place, break, dye, teleport) shows when the chunk section is built again, not at once
+- A change to a cushion (placing, breaking, dyeing, teleporting) shows only after the chunk section is built again
 - Baked cushion textures use mipmaps at a distance, like block textures
-- For a moving player, the server checks which cushions to send once per block of movement or once per second. A cushion at the edge of the tracking range can appear one block later than in vanilla.
+- For a moving player, the server checks which cushions to send once per block of movement or once per second. A cushion at the edge of the tracking range can appear one block of movement later than in vanilla.
 
 ## Settings
 
